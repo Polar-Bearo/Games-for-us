@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-base: #13111c;
@@ -243,7 +243,7 @@
             <div id="guest-avatar-badge" class="w-12 h-12 rounded-2xl bg-slate-800 border-2 border-[#1d1a2b] flex items-center justify-center text-xl shadow-md text-slate-500" title="Guest">?</div>
           </div>
           <div>
-            <h2 id="couple-names-title" class="font-cozy text-xl font-bold text-white">You & Partner</h2>
+            <h2 id="couple-names-title" class="font-cozy text-xl font-bold text-white">You &amp; Partner</h2>
             <p id="hub-subtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">
               Share room code <span id="hub-code-display" class="font-mono font-bold text-pink-300 bg-pink-500/10 px-2 py-0.5 rounded">----</span> so your partner can hop in!
             </p>
@@ -271,7 +271,7 @@
             </div>
             <h3 class="font-cozy text-lg font-bold text-white group-hover:text-amber-200 transition">Starlight Catcher</h3>
             <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Move together under the night sky to catch falling stars & glowing hearts while dodging grumpy rainclouds.
+              Move together under the night sky to catch falling stars &amp; glowing hearts while dodging grumpy rainclouds.
             </p>
           </div>
           <button onclick="selectGame('starlight')" class="btn-cozy mt-5 w-full py-3 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-cozy font-bold text-sm border border-amber-400/20">
@@ -718,11 +718,22 @@
     // 2. FIREBASE INITIALIZATION & AUTH
     // ==========================================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'two-of-us-cozy-hub';
-    let firebaseConfig = null;
+    const defaultFirebaseConfig = {
+      apiKey: "AlzaSyDWZ6U11aARvJCNGp/mjndYdFlzAbxRPPo",
+      authDomain: "two-of-us-7fac8.firebaseapp.com",
+      projectId: "two-of-us-7fac8",
+      storageBucket: "two-of-us-7fac8.firebasestorage.app",
+      messagingSenderId: "943744478908",
+      appId: "1:943744478908:web:13058b1c3c9d1637682ab9",
+      measurementId: "G-S6K71NX0SQ"
+    };
+    let firebaseConfig = defaultFirebaseConfig;
     try {
-      firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        firebaseConfig = JSON.parse(__firebase_config);
+      }
     } catch (e) {
-      console.error("Firebase config parse error:", e);
+      console.error("Firebase config parse error, using default config:", e);
     }
 
     let app, auth, db;
@@ -925,7 +936,7 @@
           pairs: 0
         },
         tug: {
-          status: 'idle', // 'idle', 'playing', 'finished'
+          status: 'idle',
           startTime: 0,
           hostPulls: 0,
           guestPulls: 0,
@@ -1013,7 +1024,6 @@
     }
 
     function syncUIWithRoomData(data) {
-      // 1. Partner Status Header
       const partner = state.role === 'host' ? data.guest : data.host;
       const dot = document.getElementById('partner-status-dot');
       const statusText = document.getElementById('partner-status-text');
@@ -1038,7 +1048,6 @@
         coupleTitle.textContent = `${hostName} & Partner`;
       }
 
-      // 2. Incoming Emoji Reactions
       if (data.reaction && data.reaction.id !== state.lastReactionId) {
         state.lastReactionId = data.reaction.id;
         if (data.reaction.sender !== state.role) {
@@ -1046,13 +1055,11 @@
         }
       }
 
-      // 3. Active Screen Sync (Both players automatically move to chosen game!)
       const targetGame = data.activeGame || 'hub';
       if (state.activeScreen !== targetGame) {
         switchScreen(targetGame);
       }
 
-      // 4. Game-specific remote updates
       if (targetGame === 'starlight') {
         updateStarlightFromRemote(data);
       } else if (targetGame === 'telepathy') {
@@ -1083,7 +1090,6 @@
         backBtn.classList.add('hidden');
       }
 
-      // Start/resize game loops cleanly
       if (screenName === 'starlight') startStarlightLoop();
       if (screenName === 'hockey') startHockeyLoop();
       if (screenName === 'draw') initDrawCanvasView();
@@ -1127,7 +1133,6 @@
       await updateDoc(roomRef, updates);
     };
 
-    // Header Navigation Buttons
     document.getElementById('back-to-hub-btn').addEventListener('click', () => {
       window.selectGame('hub');
     });
@@ -1257,7 +1262,6 @@
 
       starGame.partnerX += (starGame.partnerTargetX - starGame.partnerX) * 0.25;
 
-      // Spawn falling stars, hearts & clouds
       starGame.spawnTimer += dt;
       if (starGame.spawnTimer > 0.72) {
         starGame.spawnTimer = 0;
@@ -1340,14 +1344,12 @@
       const h = starCanvas.height;
       starCtx.clearRect(0, 0, w, h);
 
-      // Cozy night sky gradient
       const bg = starCtx.createLinearGradient(0, 0, 0, h);
       bg.addColorStop(0, '#0f0d1a');
       bg.addColorStop(1, '#1e1933');
       starCtx.fillStyle = bg;
       starCtx.fillRect(0, 0, w, h);
 
-      // Draw falling items
       starCtx.textAlign = 'center';
       starCtx.textBaseline = 'middle';
       const iconSize = Math.max(22, Math.round(w * 0.042));
@@ -1358,7 +1360,6 @@
         starCtx.fillText(emoji, it.x * w, it.y * h);
       });
 
-      // Draw particles
       starGame.particles.forEach(p => {
         starCtx.globalAlpha = Math.max(0, p.life);
         starCtx.fillStyle = p.color;
@@ -1368,13 +1369,11 @@
       });
       starCtx.globalAlpha = 1;
 
-      // Draw Partner & Local Spirit Orbs
       const hostX = (state.role === 'host' ? starGame.localX : starGame.partnerX) * w;
       const guestX = (state.role === 'guest' ? starGame.localX : starGame.partnerX) * w;
       const orbY = h * 0.85;
       const orbR = Math.max(16, w * 0.028);
 
-      // Tether line when close together
       if (Math.abs(hostX - guestX) < w * 0.22) {
         starCtx.strokeStyle = 'rgba(244, 114, 182, 0.35)';
         starCtx.lineWidth = 3;
@@ -1542,7 +1541,6 @@
         hockey.partnerTargetY = partnerObj.y;
       }
 
-      // Guest smoothly syncs puck from Host authority
       if (state.role === 'guest' && data.hockey?.puck) {
         hockey.puck.x += (data.hockey.puck.x - hockey.puck.x) * 0.45;
         hockey.puck.y += (data.hockey.puck.y - hockey.puck.y) * 0.45;
@@ -1603,7 +1601,6 @@
     }
 
     function updateHockey(dt, now) {
-      // Keyboard controls
       if (hockey.keys.up) hockey.localY = Math.max(0.12, hockey.localY - 0.85 * dt);
       if (hockey.keys.down) hockey.localY = Math.min(0.88, hockey.localY + 0.85 * dt);
       if (hockey.keys.up || hockey.keys.down) {
@@ -1615,15 +1612,12 @@
       const hostY = state.role === 'host' ? hockey.localY : hockey.partnerY;
       const guestY = state.role === 'guest' ? hockey.localY : hockey.partnerY;
 
-      // Move puck locally for buttery 60fps
       hockey.puck.x += hockey.puck.vx * dt;
       hockey.puck.y += hockey.puck.vy * dt;
 
-      // Trail effect
       hockey.trail.push({ x: hockey.puck.x, y: hockey.puck.y });
       if (hockey.trail.length > 8) hockey.trail.shift();
 
-      // Top & bottom wall bounce
       if (hockey.puck.y <= 0.04) {
         hockey.puck.y = 0.04;
         hockey.puck.vy = Math.abs(hockey.puck.vy);
@@ -1635,7 +1629,6 @@
       }
 
       const paddleHalfH = 0.11;
-      // Left Paddle (Host) collision
       if (hockey.puck.x <= 0.08 && hockey.puck.x >= 0.04 && Math.abs(hockey.puck.y - hostY) <= paddleHalfH) {
         hockey.puck.x = 0.081;
         const offset = (hockey.puck.y - hostY) / paddleHalfH;
@@ -1644,7 +1637,6 @@
         sfx.playPaddle();
       }
 
-      // Right Paddle (Guest) collision
       if (hockey.puck.x >= 0.92 && hockey.puck.x <= 0.96 && Math.abs(hockey.puck.y - guestY) <= paddleHalfH) {
         hockey.puck.x = 0.919;
         const offset = (hockey.puck.y - guestY) / paddleHalfH;
@@ -1653,7 +1645,6 @@
         sfx.playPaddle();
       }
 
-      // Host authoritative goal detection & network sync
       if (state.role === 'host') {
         let scored = false;
         let hScore = state.roomData?.hockey?.hostScore || 0;
@@ -1704,11 +1695,9 @@
       const h = hockeyCanvas.height;
       hockeyCtx.clearRect(0, 0, w, h);
 
-      // Rink surface
       hockeyCtx.fillStyle = '#151224';
       hockeyCtx.fillRect(0, 0, w, h);
 
-      // Center line & circle
       hockeyCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
       hockeyCtx.lineWidth = 2;
       hockeyCtx.setLineDash([8, 8]);
@@ -1722,7 +1711,6 @@
       hockeyCtx.arc(w / 2, h / 2, Math.min(w, h) * 0.14, 0, Math.PI * 2);
       hockeyCtx.stroke();
 
-      // Puck trail
       hockey.trail.forEach((pt, idx) => {
         const alpha = (idx + 1) / hockey.trail.length * 0.25;
         hockeyCtx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
@@ -1731,7 +1719,6 @@
         hockeyCtx.fill();
       });
 
-      // Glowing Puck
       const px = hockey.puck.x * w;
       const py = hockey.puck.y * h;
       const pr = Math.max(10, w * 0.018);
@@ -1746,15 +1733,12 @@
       hockeyCtx.arc(px, py, pr, 0, Math.PI * 2);
       hockeyCtx.fill();
 
-      // Paddles
       const hostY = (state.role === 'host' ? hockey.localY : hockey.partnerY) * h;
       const guestY = (state.role === 'guest' ? hockey.localY : hockey.partnerY) * h;
       const padW = Math.max(10, w * 0.016);
       const padH = h * 0.20;
 
-      // Host Paddle (Rose)
       drawGlowPaddle(w * 0.06 - padW / 2, hostY - padH / 2, padW, padH, '#f472b6');
-      // Guest Paddle (Indigo)
       drawGlowPaddle(w * 0.94 - padW / 2, guestY - padH / 2, padW, padH, '#818cf8');
     }
 
@@ -1826,7 +1810,6 @@
         guesserTools.classList.remove('hidden');
       }
 
-      // Show latest wrong guess bubble if present
       const guessBanner = document.getElementById('draw-last-guess-banner');
       if (d.lastGuess && d.lastGuessBy) {
         guessBanner.classList.remove('hidden');
@@ -1893,10 +1876,9 @@
       if (!drawState.isDrawing) return;
       const pt = getCanvasNormPos(clientX, clientY);
       const last = drawState.currentStroke[drawState.currentStroke.length - 1];
-      if (Math.hypot(pt.x - last.x, pt.y - last.y) < 0.006) return; // Lightweight point decimation
+      if (Math.hypot(pt.x - last.x, pt.y - last.y) < 0.006) return;
       drawState.currentStroke.push(pt);
 
-      // Instant local draw for 60fps zero-lag feel
       const w = drawCanvas.width;
       const h = drawCanvas.height;
       drawCtx.strokeStyle = drawState.color;
@@ -1915,7 +1897,7 @@
 
       const existing = state.roomData?.draw?.strokes || [];
       const updatedStrokes = [
-        ...existing.slice(-45), // Keep last 45 strokes to keep document tiny & ultra-fast
+        ...existing.slice(-45),
         { c: drawState.color, s: drawState.size, pts: drawState.currentStroke }
       ];
       drawState.currentStroke = [];
@@ -2226,7 +2208,6 @@
       tugState.localPulls++;
       sfx.playTone(440 + Math.min(300, tugState.localPulls * 4), 'sine', 0.07, 0.1);
 
-      // Spawn local heart particle burst
       for (let i = 0; i < 4; i++) {
         tugState.particles.push({
           x: tugState.visualPos,
@@ -2271,12 +2252,10 @@
       const hPulls = state.role === 'host' ? Math.max(tugState.localPulls, tugState.remoteHostPulls) : tugState.remoteHostPulls;
       const gPulls = state.role === 'guest' ? Math.max(tugState.localPulls, tugState.remoteGuestPulls) : tugState.remoteGuestPulls;
 
-      // Calculate rope position (0.15 = Host win, 0.85 = Guest win)
       const diff = gPulls - hPulls;
       const targetPos = Math.max(0.12, Math.min(0.88, 0.5 + diff * 0.014));
       tugState.visualPos += (targetPos - tugState.visualPos) * 0.25;
 
-      // Timer & authoritative end check (Host finishes round at 15s or knockout)
       if (t && t.status === 'playing' && t.startTime) {
         const elapsed = (Date.now() - t.startTime) / 1000;
         const remaining = Math.max(0, 15 - elapsed);
@@ -2309,18 +2288,15 @@
         }
       }
 
-      // Draw Tug Canvas
       const w = tugCanvas.width;
       const h = tugCanvas.height;
       tugCtx.clearRect(0, 0, w, h);
 
-      // Left (Pink) & Right (Indigo) zones
       tugCtx.fillStyle = 'rgba(244, 114, 182, 0.08)';
       tugCtx.fillRect(0, 0, w * 0.5, h);
       tugCtx.fillStyle = 'rgba(129, 140, 248, 0.08)';
       tugCtx.fillRect(w * 0.5, 0, w * 0.5, h);
 
-      // Center marker line
       tugCtx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
       tugCtx.lineWidth = 2;
       tugCtx.setLineDash([6, 6]);
@@ -2330,7 +2306,6 @@
       tugCtx.stroke();
       tugCtx.setLineDash([]);
 
-      // Glowing Ribbon Rope
       const heartX = tugState.visualPos * w;
       const midY = h * 0.5;
 
@@ -2346,7 +2321,6 @@
       tugCtx.lineTo(w * 0.94, midY);
       tugCtx.stroke();
 
-      // Particles
       for (let i = tugState.particles.length - 1; i >= 0; i--) {
         const p = tugState.particles[i];
         p.x += p.vx * dt;
@@ -2364,7 +2338,6 @@
       }
       tugCtx.globalAlpha = 1;
 
-      // Center Glowing Heart Knot
       tugCtx.fillStyle = 'rgba(244, 114, 182, 0.28)';
       tugCtx.beginPath();
       tugCtx.arc(heartX, midY, 26, 0, Math.PI * 2);
