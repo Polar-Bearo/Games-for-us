@@ -758,8 +758,9 @@
           await signInAnonymously(auth);
         }
       } catch (err) {
-        console.error("Auth failed:", err);
-        showToast("Connection hiccup. Please refresh.", "rose");
+        console.error("Auth failed:", err.code, err.message, err);
+        const codeText = err?.code ? ` (${err.code})` : "";
+        showToast(`Auth hiccup${codeText}. Check Anonymous sign-in & Brave shields.`, "rose");
       }
     }
 
