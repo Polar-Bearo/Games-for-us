@@ -261,135 +261,343 @@
       </div>
 
       <!-- Mini-Game Selection Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Game 1 Card -->
-        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between hover:border-amber-400/30 transition group">
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-amber-400/40 transition group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-2xl">🌠</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300">Co-op</span>
+            <!-- Custom Illustrated Preview Banner -->
+            <div class="relative h-32 w-full bg-gradient-to-b from-[#0b0918] to-[#1f183b] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <defs>
+                  <radialGradient id="g-star1" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="65" cy="36" r="24" fill="url(#g-star1)"/>
+                <text x="65" y="42" text-anchor="middle" font-size="22">⭐</text>
+                <text x="168" y="34" text-anchor="middle" font-size="20">💖</text>
+                <text x="122" y="58" text-anchor="middle" font-size="16" opacity="0.75">⛈️</text>
+                <line x1="82" y1="95" x2="158" y2="95" stroke="#f472b6" stroke-width="3" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+                <circle cx="82" cy="95" r="14" fill="#f472b6" fill-opacity="0.25"/>
+                <circle cx="82" cy="95" r="9" fill="#f472b6"/>
+                <circle cx="158" cy="95" r="14" fill="#818cf8" fill-opacity="0.25"/>
+                <circle cx="158" cy="95" r="9" fill="#818cf8"/>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/20 backdrop-blur-sm">Co-op</span>
             </div>
-            <h3 class="font-cozy text-lg font-bold text-white group-hover:text-amber-200 transition">Starlight Catcher</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Move together under the night sky to catch falling stars &amp; glowing hearts while dodging grumpy rainclouds.
-            </p>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-amber-200 transition">Starlight Catcher</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Catch falling stars &amp; hearts together under the night sky while dodging rainclouds.
+              </p>
+            </div>
           </div>
-          <button onclick="selectGame('starlight')" class="btn-cozy mt-5 w-full py-3 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-cozy font-bold text-sm border border-amber-400/20">
-            Play Together
-          </button>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('starlight')" class="btn-cozy w-full py-2.5 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-cozy font-bold text-xs border border-amber-400/20">
+              Play Together
+            </button>
+          </div>
         </div>
 
         <!-- Game 2 Card -->
-        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between hover:border-pink-400/30 transition group">
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-pink-400/40 transition group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-12 h-12 rounded-2xl bg-pink-400/15 text-pink-300 flex items-center justify-center text-2xl">🔮</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-pink-500/15 text-pink-300">Mind Meld</span>
+            <div class="relative h-32 w-full bg-gradient-to-br from-[#23122b] to-[#181633] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <rect x="26" y="42" width="76" height="36" rx="12" fill="#f472b6" fill-opacity="0.2" stroke="#f472b6" stroke-width="1.5"/>
+                <text x="64" y="64" text-anchor="middle" fill="#fbcfe8" font-size="11" font-weight="bold">"Boba!"</text>
+                <rect x="138" y="42" width="76" height="36" rx="12" fill="#818cf8" fill-opacity="0.2" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="176" y="64" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="bold">"Boba!"</text>
+                <path d="M104 60 Q120 44 136 60" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3 3"/>
+                <text x="120" y="34" text-anchor="middle" font-size="18">🔮</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-pink-500/20 text-pink-200 border border-pink-400/20 backdrop-blur-sm">Mind Meld</span>
             </div>
-            <h3 class="font-cozy text-lg font-bold text-white group-hover:text-pink-200 transition">Telepathy Sync</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Get a cozy prompt and secretly type the exact same word at the same time. Dramatic reveal included!
-            </p>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-pink-200 transition">Telepathy Sync</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Secretly type the exact same word for a cozy prompt. Dramatic reveal included!
+              </p>
+            </div>
           </div>
-          <button onclick="selectGame('telepathy')" class="btn-cozy mt-5 w-full py-3 rounded-2xl bg-pink-400/15 hover:bg-pink-400/25 text-pink-200 font-cozy font-bold text-sm border border-pink-400/20">
-            Test Telepathy
-          </button>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('telepathy')" class="btn-cozy w-full py-2.5 rounded-2xl bg-pink-400/15 hover:bg-pink-400/25 text-pink-200 font-cozy font-bold text-xs border border-pink-400/20">
+              Test Telepathy
+            </button>
+          </div>
         </div>
 
         <!-- Game 3 Card -->
-        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between hover:border-indigo-400/30 transition group">
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-indigo-400/40 transition group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-12 h-12 rounded-2xl bg-indigo-400/15 text-indigo-300 flex items-center justify-center text-2xl">🏒</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300">60fps Duel</span>
+            <div class="relative h-32 w-full bg-gradient-to-br from-[#12162e] to-[#1a1535] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <line x1="120" y1="8" x2="120" y2="112" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="5 5"/>
+                <circle cx="120" cy="60" r="22" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+                <rect x="24" y="36" width="8" height="48" rx="4" fill="#f472b6"/>
+                <rect x="208" y="36" width="8" height="48" rx="4" fill="#818cf8"/>
+                <line x1="88" y1="68" x2="136" y2="52" stroke="#fbbf24" stroke-width="4" stroke-opacity="0.3" stroke-linecap="round"/>
+                <circle cx="136" cy="52" r="9" fill="#fde68a"/>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/20 backdrop-blur-sm">60fps Duel</span>
             </div>
-            <h3 class="font-cozy text-lg font-bold text-white group-hover:text-indigo-200 transition">Glow Air Hockey</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Silky-smooth pastel neon paddle duel. Glide with your mouse, finger, or arrow keys to score!
-            </p>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-indigo-200 transition">Glow Air Hockey</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Silky-smooth pastel neon paddle duel. Glide with mouse, touch, or arrow keys!
+              </p>
+            </div>
           </div>
-          <button onclick="selectGame('hockey')" class="btn-cozy mt-5 w-full py-3 rounded-2xl bg-indigo-400/15 hover:bg-indigo-400/25 text-indigo-200 font-cozy font-bold text-sm border border-indigo-400/20">
-            Start Match
-          </button>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('hockey')" class="btn-cozy w-full py-2.5 rounded-2xl bg-indigo-400/15 hover:bg-indigo-400/25 text-indigo-200 font-cozy font-bold text-xs border border-indigo-400/20">
+              Start Match
+            </button>
+          </div>
         </div>
 
         <!-- Game 4 Card: Draw & Guess Together -->
-        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between hover:border-teal-400/30 transition group">
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-teal-400/40 transition group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-12 h-12 rounded-2xl bg-teal-400/15 text-teal-300 flex items-center justify-center text-2xl">🎨</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-500/15 text-teal-300">Co-op Art</span>
+            <div class="relative h-32 w-full bg-gradient-to-br from-[#102229] to-[#191730] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <path d="M55 82 C65 36, 105 36, 115 74 C125 46, 155 46, 168 78" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+                <path d="M72 90 Q118 104 156 86" fill="none" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="48" cy="26" r="6" fill="#f472b6"/>
+                <circle cx="66" cy="26" r="6" fill="#fbbf24"/>
+                <circle cx="84" cy="26" r="6" fill="#34d399"/>
+                <circle cx="102" cy="26" r="6" fill="#60a5fa"/>
+                <text x="188" y="42" text-anchor="middle" font-size="22">🎨</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-teal-500/20 text-teal-200 border border-teal-400/20 backdrop-blur-sm">Co-op Art</span>
             </div>
-            <h3 class="font-cozy text-lg font-bold text-white group-hover:text-teal-200 transition">Draw &amp; Guess</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Take turns sketching secret cute prompts with pastel brushes while your partner guesses live!
-            </p>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-teal-200 transition">Draw &amp; Guess</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Take turns sketching secret cute prompts with 18 colors while your partner guesses!
+              </p>
+            </div>
           </div>
-          <button onclick="selectGame('draw')" class="btn-cozy mt-5 w-full py-3 rounded-2xl bg-teal-400/15 hover:bg-teal-400/25 text-teal-200 font-cozy font-bold text-sm border border-teal-400/20">
-            Start Sketching
-          </button>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('draw')" class="btn-cozy w-full py-2.5 rounded-2xl bg-teal-400/15 hover:bg-teal-400/25 text-teal-200 font-cozy font-bold text-xs border border-teal-400/20">
+              Start Sketching
+            </button>
+          </div>
         </div>
 
         <!-- Game 5 Card: Memory Match Co-op -->
-        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between hover:border-purple-400/30 transition group">
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-purple-400/40 transition group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-12 h-12 rounded-2xl bg-purple-400/15 text-purple-300 flex items-center justify-center text-2xl">🃏</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-300">Co-op Puzzle</span>
+            <div class="relative h-32 w-full bg-gradient-to-br from-[#201433] to-[#15152b] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <rect x="44" y="22" width="42" height="48" rx="10" fill="#a855f7" fill-opacity="0.28" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="65" y="52" text-anchor="middle" font-size="20">🐱</text>
+                <rect x="99" y="22" width="42" height="48" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18"/>
+                <text x="120" y="51" text-anchor="middle" fill="#94a3b8" font-size="14">✦</text>
+                <rect x="154" y="22" width="42" height="48" rx="10" fill="#a855f7" fill-opacity="0.28" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="175" y="52" text-anchor="middle" font-size="20">🐱</text>
+                <text x="120" y="96" text-anchor="middle" fill="#e9d5ff" font-size="11" font-weight="bold">✨ Cozy Pair Found!</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/20 text-purple-200 border border-purple-400/20 backdrop-blur-sm">Co-op Puzzle</span>
             </div>
-            <h3 class="font-cozy text-lg font-bold text-white group-hover:text-purple-200 transition">Memory Match</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Take turns flipping cozy cards on a shared 4x4 board to find matching pairs together.
-            </p>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-purple-200 transition">Memory Match</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Take turns flipping cozy cards on a shared 4x4 board to find matching pairs together.
+              </p>
+            </div>
           </div>
-          <button onclick="selectGame('memory')" class="btn-cozy mt-5 w-full py-3 rounded-2xl bg-purple-400/15 hover:bg-purple-400/25 text-purple-200 font-cozy font-bold text-sm border border-purple-400/20">
-            Flip Cards
-          </button>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('memory')" class="btn-cozy w-full py-2.5 rounded-2xl bg-purple-400/15 hover:bg-purple-400/25 text-purple-200 font-cozy font-bold text-xs border border-purple-400/20">
+              Flip Cards
+            </button>
+          </div>
         </div>
 
         <!-- Game 6 Card: Tug of Love -->
-        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between hover:border-rose-400/30 transition group">
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-rose-400/40 transition group">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-12 h-12 rounded-2xl bg-rose-400/15 text-rose-300 flex items-center justify-center text-2xl">💞</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300">15s Sprint</span>
+            <div class="relative h-32 w-full bg-gradient-to-r from-[#291326] via-[#1c1630] to-[#151a36] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <defs>
+                  <linearGradient id="g-rope" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f472b6"/>
+                    <stop offset="50%" stop-color="#fde68a"/>
+                    <stop offset="100%" stop-color="#818cf8"/>
+                  </linearGradient>
+                </defs>
+                <line x1="120" y1="16" x2="120" y2="104" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="4 4"/>
+                <line x1="22" y1="60" x2="218" y2="60" stroke="url(#g-rope)" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="106" cy="60" r="20" fill="#f472b6" fill-opacity="0.28"/>
+                <text x="106" y="67" text-anchor="middle" font-size="22">💞</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/20 backdrop-blur-sm">15s Sprint</span>
             </div>
-            <h3 class="font-cozy text-lg font-bold text-white group-hover:text-rose-200 transition">Tug of Love</h3>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Tap Spacebar or click fast for 15 seconds to pull the glowing heart ribbon to your side!
-            </p>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-rose-200 transition">Tug of Love</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Tap Spacebar or click fast for 15 seconds to pull the glowing heart ribbon to your side!
+              </p>
+            </div>
           </div>
-          <button onclick="selectGame('tug')" class="btn-cozy mt-5 w-full py-3 rounded-2xl bg-rose-400/15 hover:bg-rose-400/25 text-rose-200 font-cozy font-bold text-sm border border-rose-400/20">
-            Play Tug of Love
-          </button>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('tug')" class="btn-cozy w-full py-2.5 rounded-2xl bg-rose-400/15 hover:bg-rose-400/25 text-rose-200 font-cozy font-bold text-xs border border-rose-400/20">
+              Play Tug of Love
+            </button>
+          </div>
+        </div>
+
+        <!-- Game 7 Card: Who's Most Likely To? -->
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-amber-400/40 transition group">
+          <div>
+            <div class="relative h-32 w-full bg-gradient-to-br from-[#291e14] to-[#1a152e] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <rect x="34" y="34" width="74" height="52" rx="14" fill="#f472b6" fill-opacity="0.22" stroke="#f472b6" stroke-width="1.5"/>
+                <text x="71" y="66" text-anchor="middle" font-size="20">🌸</text>
+                <rect x="132" y="34" width="74" height="52" rx="14" fill="#818cf8" fill-opacity="0.22" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="169" y="66" text-anchor="middle" font-size="20">🌙</text>
+                <circle cx="120" cy="60" r="16" fill="#13111c" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="120" y="65" text-anchor="middle" font-size="16">🫶</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/20 backdrop-blur-sm">Couple Vote</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-amber-200 transition">Most Likely To?</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Secretly vote on who is most likely to do cute &amp; funny things, then reveal if you agree!
+              </p>
+            </div>
+          </div>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('likely')" class="btn-cozy w-full py-2.5 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-cozy font-bold text-xs border border-amber-400/20">
+              Vote Together
+            </button>
+          </div>
+        </div>
+
+        <!-- Game 8 Card: Rhythm Heart Tap -->
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-sky-400/40 transition group">
+          <div>
+            <div class="relative h-32 w-full bg-gradient-to-b from-[#0e192b] to-[#1a1530] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <line x1="60" y1="8" x2="60" y2="112" stroke="#ffffff" stroke-opacity="0.08"/>
+                <line x1="120" y1="8" x2="120" y2="112" stroke="#ffffff" stroke-opacity="0.08"/>
+                <line x1="180" y1="8" x2="180" y2="112" stroke="#ffffff" stroke-opacity="0.08"/>
+                <circle cx="36" cy="92" r="12" fill="none" stroke="#f472b6" stroke-width="2"/>
+                <circle cx="92" cy="92" r="12" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <circle cx="148" cy="92" r="12" fill="none" stroke="#34d399" stroke-width="2"/>
+                <circle cx="204" cy="92" r="12" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                <text x="36" y="46" text-anchor="middle" font-size="16">💖</text>
+                <text x="92" y="72" text-anchor="middle" font-size="16">⭐</text>
+                <text x="148" y="34" text-anchor="middle" font-size="16">🍀</text>
+                <text x="204" y="96" text-anchor="middle" font-size="16">🌙</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/20 backdrop-blur-sm">Co-op Beat</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-sky-200 transition">Rhythm Heart Tap</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Tap falling pastel music notes on the beat together to build a shared melody combo!
+              </p>
+            </div>
+          </div>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('rhythm')" class="btn-cozy w-full py-2.5 rounded-2xl bg-sky-400/15 hover:bg-sky-400/25 text-sky-200 font-cozy font-bold text-xs border border-sky-400/20">
+              Play Melody
+            </button>
+          </div>
+        </div>
+
+        <!-- Game 9 Card: This or That: Couple Edition -->
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-fuchsia-400/40 transition group">
+          <div>
+            <div class="relative h-32 w-full bg-gradient-to-br from-[#28122e] to-[#171636] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <rect x="24" y="28" width="84" height="64" rx="14" fill="#e879f9" fill-opacity="0.2" stroke="#e879f9" stroke-width="1.5"/>
+                <text x="66" y="58" text-anchor="middle" font-size="22">☕</text>
+                <text x="66" y="78" text-anchor="middle" fill="#f5d0fe" font-size="10" font-weight="bold">Morning</text>
+                <rect x="132" y="28" width="84" height="64" rx="14" fill="#818cf8" fill-opacity="0.2" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="174" y="58" text-anchor="middle" font-size="22">🧋</text>
+                <text x="174" y="78" text-anchor="middle" fill="#c7d2fe" font-size="10" font-weight="bold">Midnight</text>
+                <circle cx="120" cy="60" r="14" fill="#13111c" stroke="#f0abfc" stroke-width="1.5"/>
+                <text x="120" y="64" text-anchor="middle" fill="#f0abfc" font-size="10" font-weight="bold">VS</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/20 backdrop-blur-sm">Vibe Check</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-fuchsia-200 transition">This or That</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Pick between rapid-fire cozy A/B choices together and track your couple match rate!
+              </p>
+            </div>
+          </div>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('thisorthat')" class="btn-cozy w-full py-2.5 rounded-2xl bg-fuchsia-400/15 hover:bg-fuchsia-400/25 text-fuchsia-200 font-cozy font-bold text-xs border border-fuchsia-400/20">
+              Compare Vibes
+            </button>
+          </div>
+        </div>
+
+        <!-- Game 10 Card: 20 Questions / Mystery Animal -->
+        <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between hover:border-emerald-400/40 transition group">
+          <div>
+            <div class="relative h-32 w-full bg-gradient-to-br from-[#0f2422] to-[#191732] overflow-hidden border-b border-white/5">
+              <svg viewBox="0 0 240 120" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <circle cx="88" cy="60" r="28" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="88" y="68" text-anchor="middle" font-size="26">🦊</text>
+                <rect x="134" y="32" width="76" height="22" rx="8" fill="#34d399" fill-opacity="0.25" stroke="#6ee7b7" stroke-width="1"/>
+                <text x="172" y="47" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="bold">Yes! ✨</text>
+                <rect x="134" y="64" width="76" height="22" rx="8" fill="#f472b6" fill-opacity="0.2" stroke="#f472b6" stroke-width="1"/>
+                <text x="172" y="79" text-anchor="middle" fill="#fbcfe8" font-size="10" font-weight="bold">Guess?</text>
+              </svg>
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/20 backdrop-blur-sm">20 Questions</span>
+            </div>
+            <div class="p-4 pb-0">
+              <h3 class="font-cozy text-base font-bold text-white group-hover:text-emerald-200 transition">Mystery Creature</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                One holds a secret cute creature while the other asks Yes/No/Maybe questions to guess it!
+              </p>
+            </div>
+          </div>
+          <div class="p-4 pt-4">
+            <button onclick="selectGame('mystery')" class="btn-cozy w-full py-2.5 rounded-2xl bg-emerald-400/15 hover:bg-emerald-400/25 text-emerald-200 font-cozy font-bold text-xs border border-emerald-400/20">
+              Play 20 Questions
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 3: GAME 1 - STARLIGHT CATCHER (CO-OP) -->
+    <!-- SCREEN 3: GAME 1 - STARLIGHT CATCHER -->
     <section id="screen-starlight" class="hidden w-full flex flex-col items-center">
-      <!-- Scoreboard HUD -->
+      <!-- Score & Combo HUD -->
       <div class="w-full glass-panel rounded-2xl px-4 py-2.5 mb-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-4">
           <div>
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Shared Score</span>
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Shared Score</span>
             <span id="starlight-score" class="font-cozy text-2xl font-bold text-amber-300">0</span>
           </div>
-          <span id="starlight-combo" class="px-2.5 py-1 rounded-xl bg-amber-400/15 text-amber-200 text-xs font-bold">1x</span>
+          <div class="h-7 w-px bg-white/10"></div>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Combo</span>
+            <span id="starlight-combo" class="font-cozy text-lg font-bold text-pink-300">1x</span>
+          </div>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button onclick="sendReaction('⭐')" class="btn-cozy p-2 rounded-xl bg-white/5 hover:bg-white/15 text-base" title="Sparkle">⭐</button>
-          <button onclick="sendReaction('💖')" class="btn-cozy p-2 rounded-xl bg-white/5 hover:bg-white/15 text-base" title="Heart">💖</button>
-          <button onclick="resetStarlight()" class="btn-cozy px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200">Reset</button>
+          <button onclick="sendReaction('💖')" class="btn-cozy p-2 rounded-xl bg-white/5 hover:bg-white/15 text-base" title="Send Heart">💖</button>
+          <button onclick="sendReaction('✨')" class="btn-cozy p-2 rounded-xl bg-white/5 hover:bg-white/15 text-base" title="Sparkle">✨</button>
+          <button onclick="resetStarlight()" class="btn-cozy px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200">
+            Reset
+          </button>
         </div>
       </div>
 
-      <!-- Game Canvas Wrapper -->
+      <!-- Canvas Container -->
       <div class="relative w-full aspect-[4/3] max-h-[65vh] glass-panel rounded-2xl p-1 overflow-hidden">
         <canvas id="canvas-starlight"></canvas>
-        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/40 text-[11px] text-slate-300 pointer-events-none whitespace-nowrap">
-          Move mouse, touch, or ◀ ▶ keys to catch stars together
+        <div id="starlight-hint" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/40 text-[11px] text-slate-300 pointer-events-none whitespace-nowrap">
+          Move cursor, drag, or use ◀ ▶ keys to catch stars together
         </div>
       </div>
     </section>
@@ -399,26 +607,24 @@
       <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center">
         <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
           <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-300 font-semibold">Round <span id="tele-round">1</span></span>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-semibold">Matches: <span id="tele-matches">0</span> 💕</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-semibold">Matches: <span id="tele-matches">0</span> ✨</span>
         </div>
 
-        <p class="text-xs uppercase tracking-widest text-slate-400">The Prompt</p>
+        <p class="text-xs uppercase tracking-widest text-slate-400">Secret Prompt</p>
         <h2 id="tele-prompt" class="font-cozy text-2xl sm:text-3xl font-bold text-white mt-2 mb-6 leading-snug">
           "Our ideal lazy Sunday snack"
         </h2>
 
         <!-- Input Phase -->
         <div id="tele-input-phase" class="space-y-4">
-          <div class="relative">
-            <input id="tele-word-input" type="text" maxlength="28" placeholder="Type your secret word..."
-              class="w-full px-5 py-4 rounded-2xl bg-[#13111c] border border-white/15 focus:border-pink-400 focus:outline-none text-center text-lg font-cozy font-bold text-white placeholder-slate-500" />
-          </div>
-          <button id="tele-submit-btn" onclick="submitTelepathyWord()" class="btn-cozy w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-cozy font-bold text-base shadow-lg shadow-pink-500/20">
+          <input id="tele-word-input" type="text" maxlength="24" placeholder="Type your secret word..."
+            class="w-full text-center font-cozy text-lg font-bold px-4 py-3.5 rounded-2xl bg-[#13111c] border border-white/15 focus:border-pink-400 focus:outline-none text-white placeholder-slate-500" />
+          <button id="tele-submit-btn" onclick="submitTelepathyWord()" class="btn-cozy w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-cozy font-bold text-base shadow-lg shadow-pink-500/20">
             Lock In Answer 🔒
           </button>
 
-          <!-- Live Lock Status -->
-          <div class="pt-3 flex items-center justify-center gap-6 text-xs">
+          <!-- Lock Status Pills -->
+          <div class="pt-2 flex items-center justify-center gap-6 text-xs">
             <div class="flex items-center gap-2">
               <span id="tele-host-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
               <span id="tele-host-label" class="text-slate-300">Host thinking...</span>
@@ -439,18 +645,18 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="p-4 rounded-2xl bg-[#13111c] border border-pink-400/20">
               <span id="tele-reveal-host-name" class="text-xs text-pink-300 block mb-1">Host</span>
-              <span id="tele-reveal-host-word" class="font-cozy text-xl font-bold text-white break-words">—</span>
+              <span id="tele-reveal-host-word" class="font-cozy text-xl font-bold text-white">—</span>
             </div>
             <div class="p-4 rounded-2xl bg-[#13111c] border border-indigo-400/20">
               <span id="tele-reveal-guest-name" class="text-xs text-indigo-300 block mb-1">Guest</span>
-              <span id="tele-reveal-guest-word" class="font-cozy text-xl font-bold text-white break-words">—</span>
+              <span id="tele-reveal-guest-word" class="font-cozy text-xl font-bold text-white">—</span>
             </div>
           </div>
 
           <div class="flex gap-2 pt-2">
             <button onclick="sendReaction('💖')" class="btn-cozy px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xl">💖</button>
-            <button onclick="nextTelepathyRound()" class="btn-cozy flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-cozy font-bold text-base">
-              Next Prompt ✨
+            <button onclick="nextTelepathyRound()" class="btn-cozy flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-cozy font-bold text-base">
+              Next Prompt ➜
             </button>
           </div>
         </div>
@@ -637,6 +843,245 @@
           <button id="tug-pull-btn" onpointerdown="pullTugRope()" class="btn-cozy w-full py-5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-indigo-500 text-white font-cozy font-bold text-xl shadow-xl shadow-pink-500/25 active:scale-95">
             PULL! (Tap Here or Press Spacebar) 💖
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: GAME 7 - WHO'S MOST LIKELY TO? -->
+    <section id="screen-likely" class="hidden w-full max-w-xl mx-auto">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+          <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 font-semibold">Card <span id="likely-round">1</span></span>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-semibold">Agreed: <span id="likely-agrees">0</span> 🫶</span>
+        </div>
+
+        <p class="text-xs uppercase tracking-widest text-slate-400">Who's Most Likely To...</p>
+        <h2 id="likely-question" class="font-cozy text-2xl sm:text-3xl font-bold text-white mt-2 mb-6 leading-snug">
+          "...fall asleep 10 minutes into a movie?"
+        </h2>
+
+        <!-- Voting Phase -->
+        <div id="likely-vote-phase" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <button id="likely-btn-host" onclick="castLikelyVote('host')" class="btn-cozy py-5 px-4 rounded-2xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/30 font-cozy font-bold text-lg text-pink-200">
+              🌸 <span id="likely-choice-host-name">Host</span>
+            </button>
+            <button id="likely-btn-guest" onclick="castLikelyVote('guest')" class="btn-cozy py-5 px-4 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 font-cozy font-bold text-lg text-indigo-200">
+              🌙 <span id="likely-choice-guest-name">Guest</span>
+            </button>
+          </div>
+
+          <div class="pt-2 flex items-center justify-center gap-6 text-xs">
+            <div class="flex items-center gap-2">
+              <span id="likely-host-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <span id="likely-host-status" class="text-slate-300">Host deciding...</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="likely-guest-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <span id="likely-guest-status" class="text-slate-300">Guest deciding...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reveal Phase -->
+        <div id="likely-reveal-phase" class="hidden space-y-5">
+          <div id="likely-result-banner" class="py-3 px-4 rounded-2xl font-cozy font-bold text-lg">
+            🫶 YOU BOTH AGREED!
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-[#13111c] border border-pink-400/20">
+              <span id="likely-rev-host-label" class="text-xs text-pink-300 block mb-1">Host voted</span>
+              <span id="likely-rev-host-pick" class="font-cozy text-xl font-bold text-white">—</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#13111c] border border-indigo-400/20">
+              <span id="likely-rev-guest-label" class="text-xs text-indigo-300 block mb-1">Guest voted</span>
+              <span id="likely-rev-guest-pick" class="font-cozy text-xl font-bold text-white">—</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button onclick="sendReaction('😂')" class="btn-cozy px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xl">😂</button>
+            <button onclick="nextLikelyCard()" class="btn-cozy flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-pink-500 text-white font-cozy font-bold text-base">
+              Next Card ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: GAME 8 - RHYTHM HEART TAP -->
+    <section id="screen-rhythm" class="hidden w-full max-w-2xl mx-auto flex flex-col items-center">
+      <!-- HUD -->
+      <div class="w-full glass-panel rounded-2xl px-4 py-2.5 mb-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Harmony Score</span>
+            <span id="rhythm-score" class="font-cozy text-2xl font-bold text-sky-300">0</span>
+          </div>
+          <span id="rhythm-combo" class="px-2.5 py-1 rounded-xl bg-sky-400/15 text-sky-200 text-xs font-bold">0 Combo</span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="sendReaction('🎶')" class="btn-cozy p-2 rounded-xl bg-white/5 hover:bg-white/15 text-base">🎶</button>
+          <button onclick="sendReaction('💖')" class="btn-cozy p-2 rounded-xl bg-white/5 hover:bg-white/15 text-base">💖</button>
+          <button onclick="resetRhythmGame()" class="btn-cozy px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200">Reset</button>
+        </div>
+      </div>
+
+      <!-- Rhythm Canvas -->
+      <div class="relative w-full aspect-[4/3] max-h-[55vh] glass-panel rounded-2xl p-1 overflow-hidden">
+        <canvas id="canvas-rhythm"></canvas>
+      </div>
+
+      <!-- 4 Lane Tap Buttons (Touch & Keyboard D F J K) -->
+      <div class="w-full grid grid-cols-4 gap-2 sm:gap-3 mt-3">
+        <button onpointerdown="tapRhythmLane(0)" class="btn-cozy py-4 rounded-2xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/35 font-cozy font-bold text-base text-pink-200 active:scale-95">
+          💖 <span class="hidden sm:inline text-xs opacity-75 ml-1">[D]</span>
+        </button>
+        <button onpointerdown="tapRhythmLane(1)" class="btn-cozy py-4 rounded-2xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 font-cozy font-bold text-base text-amber-200 active:scale-95">
+          ⭐ <span class="hidden sm:inline text-xs opacity-75 ml-1">[F]</span>
+        </button>
+        <button onpointerdown="tapRhythmLane(2)" class="btn-cozy py-4 rounded-2xl bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/35 font-cozy font-bold text-base text-emerald-200 active:scale-95">
+          🍀 <span class="hidden sm:inline text-xs opacity-75 ml-1">[J]</span>
+        </button>
+        <button onpointerdown="tapRhythmLane(3)" class="btn-cozy py-4 rounded-2xl bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/35 font-cozy font-bold text-base text-sky-200 active:scale-95">
+          🌙 <span class="hidden sm:inline text-xs opacity-75 ml-1">[K]</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 11: GAME 9 - THIS OR THAT: COUPLE EDITION -->
+    <section id="screen-thisorthat" class="hidden w-full max-w-xl mx-auto">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+          <span class="px-3 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 font-semibold">Card <span id="tot-round">1</span></span>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">Compatibility: <span id="tot-score">100%</span> ✨</span>
+        </div>
+
+        <p class="text-xs uppercase tracking-widest text-slate-400">Pick Your Cozy Vibe</p>
+        <h2 id="tot-category" class="font-cozy text-xl sm:text-2xl font-bold text-white mt-1.5 mb-6">
+          Sunday Morning Ritual
+        </h2>
+
+        <!-- Choice Phase -->
+        <div id="tot-pick-phase" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="tot-opt-a" onclick="pickThisOrThat('A')" class="btn-cozy p-5 rounded-2xl bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-400/30 font-cozy font-bold text-base text-fuchsia-100 flex flex-col items-center gap-2">
+              <span id="tot-emoji-a" class="text-3xl">☕</span>
+              <span id="tot-text-a">Warm Coffee &amp; Pastries</span>
+            </button>
+            <button id="tot-opt-b" onclick="pickThisOrThat('B')" class="btn-cozy p-5 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 font-cozy font-bold text-base text-indigo-100 flex flex-col items-center gap-2">
+              <span id="tot-emoji-b" class="text-3xl">🥞</span>
+              <span id="tot-text-b">Sleep In &amp; Pancakes</span>
+            </button>
+          </div>
+
+          <div class="pt-2 flex items-center justify-center gap-6 text-xs">
+            <div class="flex items-center gap-2">
+              <span id="tot-host-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <span id="tot-host-status" class="text-slate-300">Host choosing...</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="tot-guest-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <span id="tot-guest-status" class="text-slate-300">Guest choosing...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reveal Phase -->
+        <div id="tot-reveal-phase" class="hidden space-y-5">
+          <div id="tot-banner" class="py-3 px-4 rounded-2xl font-cozy font-bold text-lg">
+            💞 EXACT SAME VIBE!
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-[#13111c] border border-fuchsia-400/25">
+              <span id="tot-rev-host-name" class="text-xs text-fuchsia-300 block mb-1">Host</span>
+              <span id="tot-rev-host-choice" class="font-cozy text-base font-bold text-white">—</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#13111c] border border-indigo-400/25">
+              <span id="tot-rev-guest-name" class="text-xs text-indigo-300 block mb-1">Guest</span>
+              <span id="tot-rev-guest-choice" class="font-cozy text-base font-bold text-white">—</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button onclick="sendReaction('💞')" class="btn-cozy px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xl">💞</button>
+            <button onclick="nextThisOrThat()" class="btn-cozy flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-indigo-500 text-white font-cozy font-bold text-base">
+              Next Card ➜
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 12: GAME 10 - 20 QUESTIONS / MYSTERY CREATURE -->
+    <section id="screen-mystery" class="hidden w-full max-w-2xl mx-auto">
+      <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+        <!-- Top Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span id="mys-role-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/25">
+              Secret Keeper
+            </span>
+            <span class="text-xs text-slate-400">Questions Left: <strong id="mys-q-left" class="text-amber-300">20</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">Solved: <strong id="mys-solved" class="text-emerald-300">0</strong></span>
+            <button onclick="nextMysteryRound()" class="btn-cozy px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200">
+              New Secret / Swap
+            </button>
+          </div>
+        </div>
+
+        <!-- Secret Card Display (Visible to Keeper, Masked to Guesser) -->
+        <div class="rounded-2xl bg-[#13111c] border border-white/10 p-4 text-center">
+          <span id="mys-secret-label" class="text-[11px] uppercase tracking-widest text-slate-400 block">Your Secret Mystery</span>
+          <div class="mt-1.5 flex items-center justify-center gap-2.5">
+            <span id="mys-secret-emoji" class="text-3xl">🦊</span>
+            <span id="mys-secret-word" class="font-cozy text-2xl font-bold text-white">Red Fox</span>
+          </div>
+          <span id="mys-secret-hint" class="text-xs text-emerald-300/90 mt-1 block">Category: Cute Animal</span>
+        </div>
+
+        <!-- Q&A Log -->
+        <div id="mys-log" class="max-h-48 overflow-y-auto space-y-2 rounded-2xl bg-[#13111c]/70 p-3 border border-white/5 text-xs">
+          <p class="text-center text-slate-500 py-4">Ask a Yes/No question below to narrow down the mystery!</p>
+        </div>
+
+        <!-- Guesser Controls -->
+        <div id="mys-guesser-controls" class="space-y-2.5">
+          <div class="flex gap-2">
+            <input id="mys-q-input" type="text" maxlength="60" placeholder="Ask a Yes/No question (e.g., Does it have fur?)..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#13111c] border border-white/15 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500" />
+            <button onclick="askMysteryQuestion()" class="btn-cozy px-4 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/30 text-emerald-200 font-cozy font-bold text-xs sm:text-sm">
+              Ask ❓
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <input id="mys-guess-input" type="text" maxlength="30" placeholder="Ready to guess the exact secret?"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#13111c] border border-white/15 focus:border-pink-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500" />
+            <button onclick="submitMysteryGuess()" class="btn-cozy px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-emerald-500 text-white font-cozy font-bold text-xs sm:text-sm">
+              Final Guess ✨
+            </button>
+          </div>
+        </div>
+
+        <!-- Keeper Answer Buttons -->
+        <div id="mys-keeper-controls" class="hidden space-y-2">
+          <p class="text-center text-xs text-slate-300">Answer your partner's latest question:</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="answerMysteryQuestion('Yes ✅')" class="btn-cozy py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 font-cozy font-bold text-sm text-emerald-200">
+              Yes ✅
+            </button>
+            <button onclick="answerMysteryQuestion('No ❌')" class="btn-cozy py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 font-cozy font-bold text-sm text-rose-200">
+              No ❌
+            </button>
+            <button onclick="answerMysteryQuestion('Maybe / Kind of 🤔')" class="btn-cozy py-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/30 font-cozy font-bold text-sm text-amber-200">
+              Maybe 🤔
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -944,17 +1389,43 @@
           hostWins: 0,
           guestWins: 0,
           winnerText: ''
+        },
+        likely: {
+          round: 1,
+          agrees: 0,
+          qIdx: 0,
+          hostVote: '',
+          guestVote: ''
+        },
+        rhythm: {
+          score: 0,
+          combo: 0,
+          resetCount: 0
+        },
+        thisorthat: {
+          round: 1,
+          matches: 0,
+          cardIdx: 0,
+          hostPick: '',
+          guestPick: ''
+        },
+        mystery: {
+          round: 1,
+          solved: 0,
+          keeper: 'host',
+          itemIdx: 0,
+          history: []
         }
       };
 
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
       try {
-        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
         await setDoc(roomRef, initialData);
-        subscribeToRoom(code);
-        showToast(`Room ${code} created! Share it with your partner.`, "pink");
+        enterRoom(code, 'host');
+        showToast("Room " + code + " created! Share it with your partner.", "pink");
       } catch (err) {
-        console.error(err);
-        showToast("Could not create room. Try again!", "rose");
+        console.error("Create room error:", err);
+        showToast("Could not create room. Check Firestore rules.", "rose");
       }
     });
 
@@ -968,16 +1439,21 @@
       const rawName = document.getElementById('nickname-input').value.trim();
       state.nickname = rawName || 'Moon';
 
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
       try {
-        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
         const snap = await getDoc(roomRef);
         if (!snap.exists()) {
-          return showToast("Room not found! Check the code.", "rose");
+          return showToast("Room " + code + " was not found.", "rose");
         }
         const data = snap.data();
+
         if (data.host && data.host.uid === currentUser.uid) {
           state.role = 'host';
-        } else if (!data.guest || data.guest.uid === currentUser.uid) {
+          await updateDoc(roomRef, {
+            'host.name': state.nickname,
+            'host.lastSeen': Date.now()
+          });
+        } else if (!data.guest || !data.guest.uid || data.guest.uid === currentUser.uid) {
           state.role = 'guest';
           await updateDoc(roomRef, {
             guest: {
@@ -989,67 +1465,159 @@
             }
           });
         } else {
-          return showToast("That cozy room already has 2 players!", "amber");
+          return showToast("This room already has two players!", "amber");
         }
 
-        state.roomCode = code;
-        subscribeToRoom(code);
-        showToast(`Joined room ${code}!`, "emerald");
+        enterRoom(code, state.role);
+        showToast("Joined room " + code + "!", "emerald");
       } catch (err) {
-        console.error(err);
-        showToast("Error joining room.", "rose");
+        console.error("Join room error:", err);
+        showToast("Could not join room. Try again.", "rose");
       }
     });
 
-    // Real-time Room Listener
-    function subscribeToRoom(code) {
-      if (state.unsubscribeRoom) state.unsubscribeRoom();
-      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
-
+    function enterRoom(code, role) {
+      state.roomCode = code;
+      state.role = role;
       document.getElementById('header-room-code').textContent = code;
       document.getElementById('hub-code-display').textContent = code;
       document.getElementById('app-header').classList.remove('hidden');
 
-      state.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
-        if (!snap.exists()) {
+      if (state.unsubscribeRoom) state.unsubscribeRoom();
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+
+      state.unsubscribeRoom = onSnapshot(roomRef, (docSnap) => {
+        if (!docSnap.exists()) {
           showToast("Room was closed.", "amber");
-          leaveRoom();
+          leaveRoom(false);
           return;
         }
-        const data = snap.data();
+        const data = docSnap.data();
         state.roomData = data;
-        syncUIWithRoomData(data);
+        renderRoomState(data);
       }, (err) => {
-        console.error("Snapshot error:", err);
+        console.error("Room snapshot error:", err);
       });
+
+      if (state.syncTimer) clearInterval(state.syncTimer);
+      state.syncTimer = setInterval(() => {
+        if (!db || !currentUser || !state.roomCode || !state.role) return;
+        const fieldPrefix = state.role === 'host' ? 'host' : 'guest';
+        updateDoc(roomRef, {
+          [fieldPrefix + '.lastSeen']: Date.now()
+        }).catch(() => {});
+      }, 15000);
     }
 
-    function syncUIWithRoomData(data) {
-      const partner = state.role === 'host' ? data.guest : data.host;
+    async function leaveRoom(updateDb = true) {
+      if (updateDb && db && currentUser && state.roomCode && state.role) {
+        try {
+          const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+          if (state.role === 'guest') {
+            await updateDoc(roomRef, { guest: null });
+          }
+        } catch (e) {
+          // Ignore on exit
+        }
+      }
+      if (state.unsubscribeRoom) state.unsubscribeRoom();
+      if (state.syncTimer) clearInterval(state.syncTimer);
+      state.roomCode = null;
+      state.role = null;
+      state.roomData = null;
+      document.getElementById('app-header').classList.add('hidden');
+      document.getElementById('back-to-hub-btn').classList.add('hidden');
+      switchScreen('landing');
+    }
+
+    document.getElementById('leave-room-btn').addEventListener('click', () => leaveRoom(true));
+
+    document.getElementById('back-to-hub-btn').addEventListener('click', async () => {
+      sfx.playPop();
+      if (db && state.roomCode) {
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+        await updateDoc(roomRef, { activeGame: 'hub' }).catch(() => {});
+      }
+      switchScreen('hub');
+      document.getElementById('back-to-hub-btn').classList.add('hidden');
+    });
+
+    document.getElementById('copy-code-btn').addEventListener('click', () => {
+      if (!state.roomCode) return;
+      const tempInput = document.createElement('input');
+      tempInput.value = state.roomCode;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast("Copied code " + state.roomCode + "!", "pink");
+    });
+
+    const soundBtn = document.getElementById('sound-toggle-btn');
+    soundBtn.addEventListener('click', () => {
+      sfx.muted = !sfx.muted;
+      document.getElementById('sound-icon').textContent = sfx.muted ? '🔇' : '🔊';
+      showToast(sfx.muted ? "Cozy sounds muted" : "Cozy sounds enabled", "indigo");
+    });
+
+    window.selectGame = async function(gameKey) {
+      sfx.playPop();
+      if (db && state.roomCode) {
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+        await updateDoc(roomRef, { activeGame: gameKey }).catch(() => {});
+      }
+      activateGameScreen(gameKey);
+    };
+
+    function syncPlayerPosition(nx, ny) {
+      if (!db || !currentUser || !state.roomCode || !state.role) return;
+      const prefix = state.role === 'host' ? 'host' : 'guest';
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      updateDoc(roomRef, {
+        [prefix + '.x']: Number(nx.toFixed(4)),
+        [prefix + '.y']: Number(ny.toFixed(4)),
+        [prefix + '.lastSeen']: Date.now()
+      }).catch(() => {});
+    }
+
+    function resizeCanvas(canvasEl) {
+      const parent = canvasEl.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvasEl.width = Math.floor(rect.width);
+        canvasEl.height = Math.floor(rect.height);
+      }
+    }
+
+    function renderRoomState(data) {
+      const hostName = data.host?.name || 'Host';
+      const guestName = data.guest?.name || null;
+      const partnerConnected = Boolean(guestName && data.guest?.uid);
+
       const dot = document.getElementById('partner-status-dot');
       const statusText = document.getElementById('partner-status-text');
       const guestBadge = document.getElementById('guest-avatar-badge');
       const coupleTitle = document.getElementById('couple-names-title');
       const hubSub = document.getElementById('hub-subtitle');
 
-      const hostName = data.host?.name || 'Host';
-      const guestName = data.guest?.name || 'Waiting...';
-
-      if (partner) {
+      if (partnerConnected) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        statusText.textContent = `${partner.name} is here`;
+        statusText.textContent = (state.role === 'host' ? guestName : hostName) + " is here";
         guestBadge.textContent = '🌙';
-        guestBadge.className = 'w-12 h-12 rounded-2xl bg-indigo-500/20 border-2 border-[#1d1a2b] flex items-center justify-center text-xl shadow-md';
-        coupleTitle.textContent = `${hostName} & ${guestName}`;
-        hubSub.textContent = "Both connected! Pick any mini-game below to play together.";
+        guestBadge.className = 'w-12 h-12 rounded-2xl bg-indigo-500/20 border-2 border-[#1d1a2b] flex items-center justify-center text-xl shadow-md text-white';
+        coupleTitle.textContent = hostName + " & " + guestName;
+        hubSub.innerHTML = "Connected in room <span class=\"font-mono font-bold text-pink-300 bg-pink-500/10 px-2 py-0.5 rounded\">" + state.roomCode + "</span> — pick a mini-game!";
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400 dot-pulse';
         statusText.textContent = 'Waiting for partner...';
         guestBadge.textContent = '?';
-        coupleTitle.textContent = `${hostName} & Partner`;
+        guestBadge.className = 'w-12 h-12 rounded-2xl bg-slate-800 border-2 border-[#1d1a2b] flex items-center justify-center text-xl shadow-md text-slate-500';
+        coupleTitle.textContent = hostName + " & Partner";
+        hubSub.innerHTML = "Share room code <span class=\"font-mono font-bold text-pink-300 bg-pink-500/10 px-2 py-0.5 rounded\">" + state.roomCode + "</span> so your partner can hop in!";
       }
 
-      if (data.reaction && data.reaction.id !== state.lastReactionId) {
+      if (data.reaction && data.reaction.id && data.reaction.id !== state.lastReactionId) {
         state.lastReactionId = data.reaction.id;
         if (data.reaction.sender !== state.role) {
           spawnFloatingEmoji(data.reaction.emoji, true);
@@ -1057,8 +1625,8 @@
       }
 
       const targetGame = data.activeGame || 'hub';
-      if (state.activeScreen !== targetGame) {
-        switchScreen(targetGame);
+      if (targetGame !== state.activeScreen) {
+        activateGameScreen(targetGame);
       }
 
       if (targetGame === 'starlight') {
@@ -1073,103 +1641,327 @@
         updateMemoryFromRemote(data);
       } else if (targetGame === 'tug') {
         updateTugFromRemote(data);
+      } else if (targetGame === 'likely') {
+        updateLikelyFromRemote(data);
+      } else if (targetGame === 'rhythm') {
+        updateRhythmFromRemote(data);
+      } else if (targetGame === 'thisorthat') {
+        updateThisOrThatFromRemote(data);
+      } else if (targetGame === 'mystery') {
+        updateMysteryFromRemote(data);
+      }
+    }
+
+    function activateGameScreen(gameKey) {
+      if (gameKey === 'hub') {
+        switchScreen('hub');
+        document.getElementById('back-to-hub-btn').classList.add('hidden');
+        return;
+      }
+
+      switchScreen(gameKey);
+      document.getElementById('back-to-hub-btn').classList.remove('hidden');
+
+      if (gameKey === 'starlight') {
+        startStarlightLoop();
+        if (state.roomData) updateStarlightFromRemote(state.roomData);
+      } else if (gameKey === 'telepathy') {
+        if (state.roomData) updateTelepathyFromRemote(state.roomData);
+      } else if (gameKey === 'hockey') {
+        startHockeyLoop();
+        if (state.roomData) updateHockeyFromRemote(state.roomData);
+      } else if (gameKey === 'draw') {
+        initDrawCanvasView();
+        if (state.roomData) updateDrawFromRemote(state.roomData);
+      } else if (gameKey === 'memory') {
+        ensureMemoryBoardInitialized();
+      } else if (gameKey === 'tug') {
+        startTugLoop();
+        if (state.roomData) updateTugFromRemote(state.roomData);
+      } else if (gameKey === 'likely') {
+        if (state.roomData) updateLikelyFromRemote(state.roomData);
+      } else if (gameKey === 'rhythm') {
+        startRhythmLoop();
+        if (state.roomData) updateRhythmFromRemote(state.roomData);
+      } else if (gameKey === 'thisorthat') {
+        if (state.roomData) updateThisOrThatFromRemote(state.roomData);
+      } else if (gameKey === 'mystery') {
+        if (state.roomData) updateMysteryFromRemote(state.roomData);
       }
     }
 
     function switchScreen(screenName) {
       state.activeScreen = screenName;
-      const screens = ['landing', 'hub', 'starlight', 'telepathy', 'hockey', 'draw', 'memory', 'tug'];
+      const screens = ['landing', 'hub', 'starlight', 'telepathy', 'hockey', 'draw', 'memory', 'tug', 'likely', 'rhythm', 'thisorthat', 'mystery'];
       screens.forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.toggle('hidden', s !== screenName);
       });
+    }
 
-      const backBtn = document.getElementById('back-to-hub-btn');
-      if (screenName !== 'landing' && screenName !== 'hub') {
-        backBtn.classList.remove('hidden');
+    // ==========================================
+    // 12. MINI-GAME 9: THIS OR THAT: COUPLE EDITION
+    // ==========================================
+    const THIS_OR_THAT_CARDS = [
+      { cat: "Cozy Drink Date", aEmoji: "☕", aText: "Morning Iced Coffee", bEmoji: "🧋", bText: "Midnight Brown Sugar Boba" },
+      { cat: "Ideal Weekend Escape", aEmoji: "🏖️", aText: "Golden Beach Sunset", bEmoji: "🏔️", bText: "Rainy Mountain Cabin" },
+      { cat: "Movie Night Treat", aEmoji: "🍿", aText: "Buttery Salted Popcorn", bEmoji: "🍫", bText: "Sweet Chocolate & Candy" },
+      { cat: "Date Night Vibe", aEmoji: "🍝", aText: "Candlelit Dinner Out", bEmoji: "🛋️", bText: "Takeout & Blanket Fort" },
+      { cat: "Sweet Dessert Pick", aEmoji: "🍦", aText: "Waffle Cone Ice Cream", bEmoji: "🍰", bText: "Warm Strawberry Cake" },
+      { cat: "Season Together", aEmoji: "🌸", aText: "Spring Cherry Blossoms", bEmoji: "🍂", bText: "Crisp Autumn Sweaters" },
+      { cat: "Music Mood", aEmoji: "🎧", aText: "Chill Lo-Fi & Rain", bEmoji: "🎶", bText: "Upbeat Car Sing-Along" },
+      { cat: "Morning Energy", aEmoji: "🌅", aText: "Early Sunrise Walk", bEmoji: "😴", bText: "Snooze Button Cuddles" }
+    ];
+    let lastTotRevealedRound = 0;
+
+    function updateThisOrThatFromRemote(data) {
+      const tot = data.thisorthat || { round: 1, matches: 0, cardIdx: 0, hostPick: '', guestPick: '' };
+      const round = tot.round || 1;
+      const matches = tot.matches || 0;
+      const card = THIS_OR_THAT_CARDS[(tot.cardIdx || 0) % THIS_OR_THAT_CARDS.length];
+      const hostName = data.host?.name || 'Host';
+      const guestName = data.guest?.name || 'Guest';
+
+      document.getElementById('tot-round').textContent = round;
+      const completedRounds = (tot.hostPick && tot.guestPick) ? round : Math.max(1, round - 1);
+      const pct = Math.round((matches / completedRounds) * 100);
+      document.getElementById('tot-score').textContent = `${Math.min(100, pct)}%`;
+
+      document.getElementById('tot-category').textContent = card.cat;
+      document.getElementById('tot-emoji-a').textContent = card.aEmoji;
+      document.getElementById('tot-text-a').textContent = card.aText;
+      document.getElementById('tot-emoji-b').textContent = card.bEmoji;
+      document.getElementById('tot-text-b').textContent = card.bText;
+
+      const myPick = state.role === 'host' ? tot.hostPick : tot.guestPick;
+      const btnA = document.getElementById('tot-opt-a');
+      const btnB = document.getElementById('tot-opt-b');
+      btnA.classList.toggle('ring-2', myPick === 'A');
+      btnA.classList.toggle('ring-fuchsia-300', myPick === 'A');
+      btnB.classList.toggle('ring-2', myPick === 'B');
+      btnB.classList.toggle('ring-indigo-300', myPick === 'B');
+
+      document.getElementById('tot-host-dot').className = `w-2.5 h-2.5 rounded-full ${tot.hostPick ? 'bg-emerald-400' : 'bg-slate-600'}`;
+      document.getElementById('tot-host-status').textContent = tot.hostPick ? `${hostName} picked!` : `${hostName} choosing...`;
+      document.getElementById('tot-guest-dot').className = `w-2.5 h-2.5 rounded-full ${tot.guestPick ? 'bg-emerald-400' : 'bg-slate-600'}`;
+      document.getElementById('tot-guest-status').textContent = tot.guestPick ? `${guestName} picked!` : `${guestName} choosing...`;
+
+      const pickPhase = document.getElementById('tot-pick-phase');
+      const revealPhase = document.getElementById('tot-reveal-phase');
+
+      if (tot.hostPick && tot.guestPick) {
+        pickPhase.classList.add('hidden');
+        revealPhase.classList.remove('hidden');
+
+        document.getElementById('tot-rev-host-name').textContent = hostName;
+        document.getElementById('tot-rev-host-choice').textContent = tot.hostPick === 'A' ? `${card.aEmoji} ${card.aText}` : `${card.bEmoji} ${card.bText}`;
+        document.getElementById('tot-rev-guest-name').textContent = guestName;
+        document.getElementById('tot-rev-guest-choice').textContent = tot.guestPick === 'A' ? `${card.aEmoji} ${card.aText}` : `${card.bEmoji} ${card.bText}`;
+
+        const same = tot.hostPick === tot.guestPick;
+        const banner = document.getElementById('tot-banner');
+        if (same) {
+          banner.textContent = "💞 TWIN VIBES! YOU PICKED THE SAME!";
+          banner.className = "py-3 px-4 rounded-2xl font-cozy font-bold text-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+        } else {
+          banner.textContent = "✨ Opposites Attract! Cute Contrast!";
+          banner.className = "py-3 px-4 rounded-2xl font-cozy font-bold text-lg bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-400/25";
+        }
+
+        if (lastTotRevealedRound !== round) {
+          lastTotRevealedRound = round;
+          if (same) {
+            sfx.playMatch();
+            spawnFloatingEmoji('💞', false);
+            if (state.role === 'host' && db && state.roomCode) {
+              const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+              updateDoc(roomRef, { 'thisorthat.matches': matches + 1 }).catch(() => {});
+            }
+          } else {
+            sfx.playPop();
+          }
+        }
       } else {
-        backBtn.classList.add('hidden');
-      }
-
-      if (screenName === 'starlight') startStarlightLoop();
-      if (screenName === 'hockey') startHockeyLoop();
-      if (screenName === 'draw') initDrawCanvasView();
-      if (screenName === 'memory') ensureMemoryBoardInitialized();
-      if (screenName === 'tug') startTugLoop();
-    }
-
-    // Shared Canvas Resizer & Throttled Position Sync
-    function resizeCanvas(canvas) {
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        canvas.width = Math.floor(rect.width);
-        canvas.height = Math.floor(rect.height);
+        pickPhase.classList.remove('hidden');
+        revealPhase.classList.add('hidden');
       }
     }
 
-    let lastPosSync = 0;
-    function syncPlayerPosition(nx, ny) {
-      if (!db || !currentUser || !state.roomCode) return;
-      const now = Date.now();
-      if (now - lastPosSync < 65) return;
-      lastPosSync = now;
-      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
-      updateDoc(roomRef, {
-        [`${state.role}.x`]: Number(nx.toFixed(4)),
-        [`${state.role}.y`]: Number(ny.toFixed(4)),
-        [`${state.role}.lastSeen`]: now
-      }).catch(() => {});
-    }
-
-    window.selectGame = async function(gameName) {
+    window.pickThisOrThat = async function(choice) {
       sfx.playPop();
-      switchScreen(gameName);
-      if (!db || !currentUser || !state.roomCode) return;
+      if (!db || !state.roomCode) return;
       const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
-      const updates = { activeGame: gameName };
-      if (gameName === 'memory' && (!state.roomData?.memory?.cards || state.roomData.memory.cards.length === 0)) {
-        updates['memory'] = createNewMemoryState();
-      }
-      await updateDoc(roomRef, updates);
+      await updateDoc(roomRef, {
+        [`thisorthat.${state.role}Pick`]: choice
+      });
     };
 
-    document.getElementById('back-to-hub-btn').addEventListener('click', () => {
-      window.selectGame('hub');
-    });
-
-    document.getElementById('copy-code-btn').addEventListener('click', () => {
-      if (!state.roomCode) return;
-      const tempInput = document.createElement('input');
-      tempInput.value = state.roomCode;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
+    window.nextThisOrThat = async function() {
       sfx.playPop();
-      showToast(`Copied room code ${state.roomCode}!`, "pink");
-    });
+      if (!db || !state.roomCode) return;
+      const tot = state.roomData?.thisorthat || {};
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      await updateDoc(roomRef, {
+        'thisorthat.round': (tot.round || 1) + 1,
+        'thisorthat.cardIdx': ((tot.cardIdx || 0) + 1) % THIS_OR_THAT_CARDS.length,
+        'thisorthat.hostPick': '',
+        'thisorthat.guestPick': ''
+      });
+    };
 
-    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
-      sfx.muted = !sfx.muted;
-      document.getElementById('sound-icon').textContent = sfx.muted ? '🔇' : '🔊';
-      if (!sfx.muted) sfx.playPop();
-    });
+    // ==========================================
+    // 13. MINI-GAME 10: 20 QUESTIONS / MYSTERY CREATURE
+    // ==========================================
+    const MYSTERY_ITEMS = [
+      { word: "Red Panda", emoji: "🐾", cat: "Fluffy Woodland Animal" },
+      { word: "Penguin", emoji: "🐧", cat: "Chilly Tuxedo Bird" },
+      { word: "Strawberry", emoji: "🍓", cat: "Sweet Summer Berry" },
+      { word: "Boba Tea", emoji: "🧋", cat: "Chewy Sweet Drink" },
+      { word: "Sea Otter", emoji: "🦦", cat: "Hand-Holding Ocean Mammal" },
+      { word: "Sunflower", emoji: "🌻", cat: "Bright Garden Bloom" },
+      { word: "Hedgehog", emoji: "🦔", cat: "Tiny Spiky Friend" },
+      { word: "Croissant", emoji: "🥐", cat: "Flaky Bakery Pastry" },
+      { word: "Koala", emoji: "🐨", cat: "Sleepy Eucalyptus Climber" },
+      { word: "Shooting Star", emoji: "🌠", cat: "Night Sky Wish" }
+    ];
 
-    function leaveRoom() {
-      if (state.unsubscribeRoom) state.unsubscribeRoom();
-      state.roomCode = null;
-      state.role = null;
-      state.roomData = null;
-      document.getElementById('app-header').classList.add('hidden');
-      switchScreen('landing');
+    function updateMysteryFromRemote(data) {
+      const m = data.mystery || { round: 1, solved: 0, keeper: 'host', itemIdx: 0, history: [] };
+      const item = MYSTERY_ITEMS[(m.itemIdx || 0) % MYSTERY_ITEMS.length];
+      const isKeeper = m.keeper === state.role;
+      const history = m.history || [];
+
+      document.getElementById('mys-solved').textContent = m.solved || 0;
+      document.getElementById('mys-q-left').textContent = Math.max(0, 20 - history.length);
+
+      const badge = document.getElementById('mys-role-badge');
+      const secretLabel = document.getElementById('mys-secret-label');
+      const secretEmoji = document.getElementById('mys-secret-emoji');
+      const secretWord = document.getElementById('mys-secret-word');
+      const secretHint = document.getElementById('mys-secret-hint');
+      const guesserCtrls = document.getElementById('mys-guesser-controls');
+      const keeperCtrls = document.getElementById('mys-keeper-controls');
+
+      if (isKeeper) {
+        badge.textContent = "You Know the Secret 🤫";
+        badge.className = "px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/25";
+        secretLabel.textContent = "Answer Yes / No / Maybe For:";
+        secretEmoji.textContent = item.emoji;
+        secretWord.textContent = item.word;
+        secretHint.textContent = `Clue: ${item.cat}`;
+        guesserCtrls.classList.add('hidden');
+        keeperCtrls.classList.remove('hidden');
+      } else {
+        badge.textContent = "You Are Guessing 🔍";
+        badge.className = "px-3 py-1 rounded-xl text-xs font-bold bg-pink-500/20 text-pink-200 border border-pink-400/25";
+        secretLabel.textContent = "Mystery Clue";
+        secretEmoji.textContent = "❓";
+        secretWord.textContent = "???";
+        secretHint.textContent = `Category: ${item.cat}`;
+        guesserCtrls.classList.remove('hidden');
+        keeperCtrls.classList.add('hidden');
+      }
+
+      const logEl = document.getElementById('mys-log');
+      if (history.length === 0) {
+        logEl.innerHTML = `<p class="text-center text-slate-500 py-4">Ask a Yes/No question below to narrow down the mystery!</p>`;
+      } else {
+        logEl.innerHTML = history.map((entry, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/5">
+            <span class="text-slate-200"><strong class="text-slate-400">#${idx + 1}</strong> ${escapeHtmlSimple(entry.q)}</span>
+            <span class="font-bold whitespace-nowrap ${entry.a ? 'text-emerald-300' : 'text-amber-300 animate-pulse'}">
+              ${entry.a || 'Waiting...'}
+            </span>
+          </div>
+        `).join('');
+        logEl.scrollTop = logEl.scrollHeight;
+      }
     }
 
-    document.getElementById('leave-room-btn').addEventListener('click', () => {
+    function escapeHtmlSimple(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    window.askMysteryQuestion = async function() {
+      const input = document.getElementById('mys-q-input');
+      const q = input.value.trim();
+      if (!q || !db || !state.roomCode) return;
+      const m = state.roomData?.mystery || {};
+      const history = [...(m.history || [])];
+      if (history.length >= 20) return showToast("All 20 questions used! Make your final guess!", "amber");
+
+      input.value = '';
       sfx.playPop();
-      leaveRoom();
+      history.push({ q, a: '' });
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      await updateDoc(roomRef, { 'mystery.history': history });
+    };
+
+    document.getElementById('mys-q-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') window.askMysteryQuestion();
     });
 
+    window.answerMysteryQuestion = async function(ansText) {
+      if (!db || !state.roomCode) return;
+      const m = state.roomData?.mystery || {};
+      const history = [...(m.history || [])];
+      if (history.length === 0) return showToast("Wait for your partner to ask a question!", "amber");
+
+      sfx.playPop();
+      history[history.length - 1].a = ansText;
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      await updateDoc(roomRef, { 'mystery.history': history });
+    };
+
+    window.submitMysteryGuess = async function() {
+      const input = document.getElementById('mys-guess-input');
+      const guess = input.value.trim();
+      if (!guess || !db || !state.roomCode) return;
+      input.value = '';
+
+      const m = state.roomData?.mystery || {};
+      const item = MYSTERY_ITEMS[(m.itemIdx || 0) % MYSTERY_ITEMS.length];
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+
+      if (guess.toLowerCase().includes(item.word.toLowerCase()) || item.word.toLowerCase() === guess.toLowerCase()) {
+        sfx.playMatch();
+        spawnFloatingEmoji(item.emoji, false);
+        showToast(`Amazing! It was ${item.emoji} ${item.word}!`, "emerald");
+        const nextKeeper = m.keeper === 'host' ? 'guest' : 'host';
+        await updateDoc(roomRef, {
+          'mystery.solved': (m.solved || 0) + 1,
+          'mystery.round': (m.round || 1) + 1,
+          'mystery.keeper': nextKeeper,
+          'mystery.itemIdx': ((m.itemIdx || 0) + 1) % MYSTERY_ITEMS.length,
+          'mystery.history': []
+        });
+      } else {
+        sfx.playCloud();
+        const history = [...(m.history || []), { q: `Guessed: "${guess}"`, a: 'Not quite! ❌' }];
+        await updateDoc(roomRef, { 'mystery.history': history });
+      }
+    };
+
+    document.getElementById('mys-guess-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') window.submitMysteryGuess();
+    });
+
+    window.nextMysteryRound = async function() {
+      sfx.playPop();
+      if (!db || !state.roomCode) return;
+      const m = state.roomData?.mystery || {};
+      const nextKeeper = m.keeper === 'host' ? 'guest' : 'host';
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      await updateDoc(roomRef, {
+        'mystery.round': (m.round || 1) + 1,
+        'mystery.keeper': nextKeeper,
+        'mystery.itemIdx': ((m.itemIdx || 0) + 1) % MYSTERY_ITEMS.length,
+        'mystery.history': []
+      });
+    };
+
+    // ==========================================
+    // 14. GLOBAL KEYBOARD & RESIZE LISTENERS
     // ==========================================
     // 4. MINI-GAME 1: STARLIGHT CATCHER (CO-OP)
     // ==========================================
@@ -2351,9 +3143,310 @@
     }
 
     // ==========================================
-    // 10. GLOBAL KEYBOARD & RESIZE LISTENERS
+    // 10. MINI-GAME 7: WHO'S MOST LIKELY TO?
+    // ==========================================
+    const LIKELY_QUESTIONS = [
+      "...fall asleep 10 minutes into a movie?",
+      "...order dessert even when completely full?",
+      "...adopt a stray cat on the way home?",
+      "...cry happy tears at a cute video?",
+      "...forget where they put their phone while holding it?",
+      "...plan a surprise date down to the minute?",
+      "...steal all the blankets in the middle of the night?",
+      "...laugh at their own joke before finishing it?",
+      "...take 50 photos of the sunset?",
+      "...want boba or iced coffee in freezing weather?"
+    ];
+    let lastLikelyRevealedRound = 0;
+
+    function updateLikelyFromRemote(data) {
+      const lk = data.likely || { round: 1, agrees: 0, qIdx: 0, hostVote: '', guestVote: '' };
+      const round = lk.round || 1;
+      const hostName = data.host?.name || 'Host';
+      const guestName = data.guest?.name || 'Guest';
+
+      document.getElementById('likely-round').textContent = round;
+      document.getElementById('likely-agrees').textContent = lk.agrees || 0;
+      document.getElementById('likely-question').textContent = `"${LIKELY_QUESTIONS[(lk.qIdx || 0) % LIKELY_QUESTIONS.length]}"`;
+      document.getElementById('likely-choice-host-name').textContent = hostName;
+      document.getElementById('likely-choice-guest-name').textContent = guestName;
+
+      const myVote = state.role === 'host' ? lk.hostVote : lk.guestVote;
+      const btnH = document.getElementById('likely-btn-host');
+      const btnG = document.getElementById('likely-btn-guest');
+      btnH.classList.toggle('ring-2', myVote === 'host');
+      btnH.classList.toggle('ring-pink-300', myVote === 'host');
+      btnG.classList.toggle('ring-2', myVote === 'guest');
+      btnG.classList.toggle('ring-indigo-300', myVote === 'guest');
+
+      document.getElementById('likely-host-dot').className = `w-2.5 h-2.5 rounded-full ${lk.hostVote ? 'bg-emerald-400' : 'bg-slate-600'}`;
+      document.getElementById('likely-host-status').textContent = lk.hostVote ? `${hostName} voted!` : `${hostName} deciding...`;
+      document.getElementById('likely-guest-dot').className = `w-2.5 h-2.5 rounded-full ${lk.guestVote ? 'bg-emerald-400' : 'bg-slate-600'}`;
+      document.getElementById('likely-guest-status').textContent = lk.guestVote ? `${guestName} voted!` : `${guestName} deciding...`;
+
+      const votePhase = document.getElementById('likely-vote-phase');
+      const revealPhase = document.getElementById('likely-reveal-phase');
+
+      if (lk.hostVote && lk.guestVote) {
+        votePhase.classList.add('hidden');
+        revealPhase.classList.remove('hidden');
+
+        const hostPickName = lk.hostVote === 'host' ? hostName : guestName;
+        const guestPickName = lk.guestVote === 'host' ? hostName : guestName;
+
+        document.getElementById('likely-rev-host-label').textContent = `${hostName} voted`;
+        document.getElementById('likely-rev-host-pick').textContent = hostPickName;
+        document.getElementById('likely-rev-guest-label').textContent = `${guestName} voted`;
+        document.getElementById('likely-rev-guest-pick').textContent = guestPickName;
+
+        const agreed = lk.hostVote === lk.guestVote;
+        const banner = document.getElementById('likely-result-banner');
+        if (agreed) {
+          banner.textContent = `🫶 YOU BOTH PICKED ${hostPickName.toUpperCase()}!`;
+          banner.className = "py-3 px-4 rounded-2xl font-cozy font-bold text-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+        } else {
+          banner.textContent = "😂 Split Decision! You pointed at different people!";
+          banner.className = "py-3 px-4 rounded-2xl font-cozy font-bold text-lg bg-amber-500/15 text-amber-200 border border-amber-400/25";
+        }
+
+        if (lastLikelyRevealedRound !== round) {
+          lastLikelyRevealedRound = round;
+          if (agreed) {
+            sfx.playMatch();
+            spawnFloatingEmoji('🫶', false);
+            if (state.role === 'host' && db && state.roomCode) {
+              const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+              updateDoc(roomRef, { 'likely.agrees': (lk.agrees || 0) + 1 }).catch(() => {});
+            }
+          } else {
+            sfx.playPop();
+          }
+        }
+      } else {
+        votePhase.classList.remove('hidden');
+        revealPhase.classList.add('hidden');
+      }
+    }
+
+    window.castLikelyVote = async function(choice) {
+      sfx.playPop();
+      if (!db || !state.roomCode) return;
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      await updateDoc(roomRef, {
+        [`likely.${state.role}Vote`]: choice
+      });
+    };
+
+    window.nextLikelyCard = async function() {
+      sfx.playPop();
+      if (!db || !state.roomCode) return;
+      const lk = state.roomData?.likely || {};
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      await updateDoc(roomRef, {
+        'likely.round': (lk.round || 1) + 1,
+        'likely.qIdx': ((lk.qIdx || 0) + 1) % LIKELY_QUESTIONS.length,
+        'likely.hostVote': '',
+        'likely.guestVote': ''
+      });
+    };
+
+    // ==========================================
+    // 11. MINI-GAME 8: RHYTHM HEART TAP
+    // ==========================================
+    const rhythmCanvas = document.getElementById('canvas-rhythm');
+    const rhythmCtx = rhythmCanvas.getContext('2d');
+    const LANE_COLORS = ['#f472b6', '#fbbf24', '#34d399', '#38bdf8'];
+    const LANE_EMOJIS = ['💖', '⭐', '🍀', '🌙'];
+    const LANE_NOTES = [523.25, 587.33, 659.25, 783.99]; // C5, D5, E5, G5 pentatonic harmony
+
+    const rhythmState = {
+      running: false,
+      notes: [],
+      laneFlash: [0, 0, 0, 0],
+      bursts: [],
+      spawnAccum: 0,
+      lastReset: 0
+    };
+
+    function updateRhythmFromRemote(data) {
+      const r = data.rhythm || { score: 0, combo: 0, resetCount: 0 };
+      document.getElementById('rhythm-score').textContent = r.score || 0;
+      document.getElementById('rhythm-combo').textContent = `${r.combo || 0} Combo`;
+      if (r.resetCount !== rhythmState.lastReset) {
+        rhythmState.lastReset = r.resetCount;
+        rhythmState.notes = [];
+        rhythmState.bursts = [];
+      }
+    }
+
+    window.resetRhythmGame = async function() {
+      sfx.playPop();
+      rhythmState.notes = [];
+      rhythmState.bursts = [];
+      if (!db || !state.roomCode) return;
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+      await updateDoc(roomRef, {
+        'rhythm.score': 0,
+        'rhythm.combo': 0,
+        'rhythm.resetCount': (state.roomData?.rhythm?.resetCount || 0) + 1
+      });
+    };
+
+    window.tapRhythmLane = async function(lane) {
+      if (state.activeScreen !== 'rhythm') return;
+      rhythmState.laneFlash[lane] = 1;
+      const targetY = 0.84;
+      let hitIdx = -1;
+      let bestDist = 0.13;
+
+      rhythmState.notes.forEach((n, idx) => {
+        if (n.lane === lane) {
+          const d = Math.abs(n.y - targetY);
+          if (d < bestDist) {
+            bestDist = d;
+            hitIdx = idx;
+          }
+        }
+      });
+
+      if (hitIdx !== -1) {
+        const hitNote = rhythmState.notes[hitIdx];
+        rhythmState.notes.splice(hitIdx, 1);
+        sfx.playTone(LANE_NOTES[lane], 'sine', 0.22, 0.14);
+
+        for (let i = 0; i < 8; i++) {
+          rhythmState.bursts.push({
+            x: (lane + 0.5) / 4,
+            y: hitNote.y,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            life: 1,
+            color: LANE_COLORS[lane]
+          });
+        }
+
+        if (db && state.roomCode) {
+          const curScore = state.roomData?.rhythm?.score || 0;
+          const curCombo = (state.roomData?.rhythm?.combo || 0) + 1;
+          const bonus = bestDist < 0.045 ? 20 : 10;
+          const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+          updateDoc(roomRef, {
+            'rhythm.score': curScore + bonus + Math.min(25, curCombo),
+            'rhythm.combo': curCombo
+          }).catch(() => {});
+        }
+      } else {
+        sfx.playTone(220, 'triangle', 0.1, 0.06);
+      }
+    };
+
+    function startRhythmLoop() {
+      resizeCanvas(rhythmCanvas);
+      if (rhythmState.running) return;
+      rhythmState.running = true;
+      let lastTime = performance.now();
+
+      function loop(now) {
+        if (state.activeScreen !== 'rhythm') {
+          rhythmState.running = false;
+          return;
+        }
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        stepAndRenderRhythm(dt);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function stepAndRenderRhythm(dt) {
+      rhythmState.spawnAccum += dt;
+      if (rhythmState.spawnAccum > 0.68) {
+        rhythmState.spawnAccum = 0;
+        const lane = Math.floor(Math.random() * 4);
+        rhythmState.notes.push({ lane, y: -0.05, vy: 0.44 });
+      }
+
+      for (let i = rhythmState.notes.length - 1; i >= 0; i--) {
+        const n = rhythmState.notes[i];
+        n.y += n.vy * dt;
+        if (n.y > 1.04) {
+          rhythmState.notes.splice(i, 1);
+          if (state.role === 'host' && db && state.roomCode && (state.roomData?.rhythm?.combo || 0) > 0) {
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+            updateDoc(roomRef, { 'rhythm.combo': 0 }).catch(() => {});
+          }
+        }
+      }
+
+      for (let l = 0; l < 4; l++) {
+        rhythmState.laneFlash[l] = Math.max(0, rhythmState.laneFlash[l] - dt * 4);
+      }
+
+      for (let i = rhythmState.bursts.length - 1; i >= 0; i--) {
+        const b = rhythmState.bursts[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.life -= dt * 2.5;
+        if (b.life <= 0) rhythmState.bursts.splice(i, 1);
+      }
+
+      const w = rhythmCanvas.width;
+      const h = rhythmCanvas.height;
+      rhythmCtx.clearRect(0, 0, w, h);
+
+      rhythmCtx.fillStyle = '#120f20';
+      rhythmCtx.fillRect(0, 0, w, h);
+
+      const laneW = w / 4;
+      const targetY = h * 0.84;
+
+      for (let l = 0; l < 4; l++) {
+        if (rhythmState.laneFlash[l] > 0) {
+          rhythmCtx.fillStyle = LANE_COLORS[l] + Math.round(rhythmState.laneFlash[l] * 45).toString(16).padStart(2, '0');
+          rhythmCtx.fillRect(l * laneW, 0, laneW, h);
+        }
+
+        if (l > 0) {
+          rhythmCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+          rhythmCtx.lineWidth = 1;
+          rhythmCtx.beginPath();
+          rhythmCtx.moveTo(l * laneW, 0);
+          rhythmCtx.lineTo(l * laneW, h);
+          rhythmCtx.stroke();
+        }
+
+        const cx = (l + 0.5) * laneW;
+        rhythmCtx.strokeStyle = LANE_COLORS[l] + '88';
+        rhythmCtx.lineWidth = 2.5;
+        rhythmCtx.beginPath();
+        rhythmCtx.arc(cx, targetY, Math.max(16, laneW * 0.22), 0, Math.PI * 2);
+        rhythmCtx.stroke();
+      }
+
+      rhythmCtx.font = `${Math.max(22, Math.round(laneW * 0.28))}px serif`;
+      rhythmCtx.textAlign = 'center';
+      rhythmCtx.textBaseline = 'middle';
+      rhythmState.notes.forEach(n => {
+        const cx = (n.lane + 0.5) * laneW;
+        rhythmCtx.fillText(LANE_EMOJIS[n.lane], cx, n.y * h);
+      });
+
+      rhythmState.bursts.forEach(b => {
+        rhythmCtx.globalAlpha = Math.max(0, b.life);
+        rhythmCtx.fillStyle = b.color;
+        rhythmCtx.beginPath();
+        rhythmCtx.arc(b.x * w, b.y * h, 4.5, 0, Math.PI * 2);
+        rhythmCtx.fill();
+      });
+      rhythmCtx.globalAlpha = 1;
+    }
+
+    // ==========================================
+    // 12. GLOBAL KEYBOARD & RESIZE LISTENERS
     // ==========================================
     window.addEventListener('keydown', (e) => {
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') starGame.keys.left = true;
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') starGame.keys.right = true;
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') hockey.keys.up = true;
@@ -2361,6 +3454,12 @@
       if (e.code === 'Space' && state.activeScreen === 'tug') {
         e.preventDefault();
         window.pullTugRope();
+      }
+      if (state.activeScreen === 'rhythm') {
+        if (e.key === 'd' || e.key === 'D') window.tapRhythmLane(0);
+        if (e.key === 'f' || e.key === 'F') window.tapRhythmLane(1);
+        if (e.key === 'j' || e.key === 'J') window.tapRhythmLane(2);
+        if (e.key === 'k' || e.key === 'K') window.tapRhythmLane(3);
       }
     });
 
@@ -2376,6 +3475,7 @@
       if (state.activeScreen === 'hockey') resizeCanvas(hockeyCanvas);
       if (state.activeScreen === 'draw') initDrawCanvasView();
       if (state.activeScreen === 'tug') resizeCanvas(tugCanvas);
+      if (state.activeScreen === 'rhythm') resizeCanvas(rhythmCanvas);
     });
   </script>
 </body>
